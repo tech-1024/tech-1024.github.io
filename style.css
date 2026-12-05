@@ -303,7 +303,6 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
 .passage .quotation {
   color: #7c4a67;
   margin-block: 1.45em .94em;
-  font-size: clamp(1.24rem, 5.43vw, 1.53rem);
   line-height: 1.75;
   text-wrap: balance;
 }
