@@ -8,6 +8,22 @@ const band = (point, start, end, soften) =>
 const oval = (x, y, cx, cy, width, height) =>
   1 - ramp(.68, .42, Math.hypot((x - cx) / width, (y - cy) / height));
 
+export function foliageWeight(name, x, y, portrait = false) {
+  if (name === 'window') {
+    return portrait ? oval(x,y,.19,.46,.20,.15) :
+      oval(x,y,.43,.52,.22,.21);
+  }
+  if (name === 'ending') return oval(x,y,.76,.12,.22,.19);
+  const height = ramp(.36,.46,y);
+  const edge = ramp(.46,.29,x) + .3 * (1-ramp(.18,.23,x));
+  return clamp(height * edge);
+}
+
+export function foliageSway(time, x, y, weight) {
+  const breath = Math.sin(time*.84+x*2.2) + .27*Math.sin(time*1.61+y*2.7);
+  return breath * weight * .017;
+}
+
 export function sceneDepth(name, x, y) {
   switch (name) {
     case 'window': {

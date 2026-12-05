@@ -2,7 +2,7 @@ import {
   DoubleSide, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, SphereGeometry, SRGBColorSpace, Texture, WebGLRenderer,
 } from './vendor/three-depth-0.187.js';
-import {projectScene} from './gallery-geometry.js?v=watercolor';
+import {foliageSway, foliageWeight, projectScene} from './gallery-geometry.js?v=watercolor-breeze';
 
 export function createRenderer(stage, posters, onChange) {
   const canvas = document.createElement('canvas');
@@ -18,12 +18,13 @@ export function createRenderer(stage, posters, onChange) {
   let viewportHeight = 0;
 
   const petalGeometry = new SphereGeometry(1, 10, 6);
-  const petals = Array.from({length: 4}, (_, index) => {
+  const petals = Array.from({length: 16}, (_, index) => {
     const material = new MeshBasicMaterial({
       color: index % 2 ? 0xe9b1c1 : 0xc98aa4, transparent: true, depthWrite: false,
     });
     const petal = new Mesh(petalGeometry, material);
-    petal.scale.set(.038 + index * .009, .012, .024 + index * .006);
+    const size = .023 + (index % 5) * .008;
+    petal.scale.set(size, .009, size * .67);
     petal.renderOrder = 3;
     scene.add(petal);
     return petal;
@@ -45,6 +46,10 @@ export function createRenderer(stage, posters, onChange) {
         camera.aspect, imageAspect, focus, camera.fov);
       vertices.setXYZ(index, px, py, pz);
       uv.setXY(index, u, v);
+      model.base[index*3] = px;
+      model.base[index*3+1] = py;
+      model.base[index*3+2] = pz;
+      model.weights[index] = foliageWeight(name,u,1-v,imageAspect<1);
     }
     vertices.needsUpdate = uv.needsUpdate = true;
   }
@@ -58,7 +63,9 @@ export function createRenderer(stage, posters, onChange) {
       map: texture, side: DoubleSide, transparent: true, depthTest: false, depthWrite: false,
     }));
     mesh.frustumCulled = false;
-    const model = {name, mesh, poster, source: poster.currentSrc};
+    const model = {name, mesh, poster, source: poster.currentSrc,
+      base: new Float32Array(mesh.geometry.attributes.position.count*3),
+      weights: new Float32Array(mesh.geometry.attributes.position.count)};
     shape(model);
     reliefs.set(name, model);
     scene.add(mesh);
@@ -101,20 +108,27 @@ export function createRenderer(stage, posters, onChange) {
       mesh.material.opacity = layer.opacity;
       mesh.renderOrder = index;
       mesh.visible = true;
+      const vertices = mesh.geometry.attributes.position;
+      const uv = mesh.geometry.attributes.uv;
+      for (let vertex = 0; vertex < vertices.count; vertex++) {
+        const sway = foliageSway(time/1000,uv.getX(vertex),uv.getY(vertex),model.weights[vertex]);
+        const depth = -model.base[vertex*3+2];
+        const reach = Math.tan(camera.fov*Math.PI/360)*depth;
+        vertices.setXYZ(vertex,model.base[vertex*3]+sway*reach,
+          model.base[vertex*3+1]+sway*reach*.18,model.base[vertex*3+2]);
+      }
+      vertices.needsUpdate = true;
     }
-    const last = images.at(-1);
-    const previous = images[0];
-    const windScene = name => name === 'window' || name === 'ending';
-    const wind = images.length === 1 ? Number(windScene(last.name)) :
-      (windScene(previous.name) ? 1-last.opacity : 0) + (windScene(last.name) ? last.opacity : 0);
     for (const [index, petal] of petals.entries()) {
-      const fall = ((time / 1000 + index * 4.37) % 18) / 7.8;
-      petal.visible = wind > 0 && fall < 1;
-      const spread = 1.85 * camera.aspect;
-      petal.position.set(spread * (.67 - fall*.48 - index*.065) + Math.sin(fall*8+index)*.08,
-        1.14-fall*1.73, -5.6-index*.31);
+      const duration = 13+(index%5)*1.25;
+      const fall = ((time/1000+index*2.71)%duration)/duration;
+      const depth = 4.8+(index%4)*1.18;
+      const tall = Math.tan(camera.fov*Math.PI/360)*depth;
+      const spread = tall*camera.aspect;
+      petal.position.set(spread*(1.12-(index*.381%1)*1.64-fall*.48)+Math.sin(fall*8+index)*.13,
+        tall*(1.12-fall*2.24),-depth);
       petal.rotation.set(fall*5.4 + index, fall*4.9, -fall*2.3);
-      petal.material.opacity = wind * Math.min(1, fall*8, Math.max(0, (1-fall)*6)) * .7;
+      petal.material.opacity = Math.min(1,fall*9,(1-fall)*8)*(.44+(index%3)*.1);
     }
     renderer.render(scene, camera);
     return true;

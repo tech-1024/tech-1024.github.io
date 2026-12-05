@@ -28,6 +28,22 @@ export function startGallery(stage, letter) {
   const sheets = [...letter.querySelectorAll('.letter-sheet')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(max-aspect-ratio: 4/5)');
+  const petalLayer = stage.querySelector('.gallery-foreground');
+  const plants = [...stage.querySelectorAll('.garden-breeze img')];
+  const petals = document.createDocumentFragment();
+  for (let index = 0; index < 13; index++) {
+    const petal = document.createElement('i');
+    petal.style.setProperty('--petal-x',(14+(index*31.7)%93).toFixed(1)+'%');
+    petal.style.setProperty('--petal-duration',(13+(index%5)*1.5)+'s');
+    petal.style.setProperty('--petal-delay',(-index*2.77)+'s');
+    petal.style.setProperty('--petal-size',(.27+(index%4)*.065)+'rem');
+    petal.style.setProperty('--petal-drift',(-12-(index%4)*5)+'vw');
+    petals.append(petal);
+  }
+  petalLayer.replaceChildren(petals);
+  for (const plant of plants) {
+    if (!plant.getAttribute('src')) plant.src = plant.dataset.src;
+  }
   const available = new Set(posters.filter(image => image.complete && image.naturalWidth));
   let renderer;
   let frame = 0;
@@ -71,6 +87,10 @@ export function startGallery(stage, letter) {
   }
 
   function updateLayers(layers) {
+    const flowerScenes = {window: .68,forest: .42,garden: 1,ending: .32};
+    const plantOpacity = layers.length === 1 ? flowerScenes[layers[0][0]] :
+      flowerScenes[layers[0][0]]*(1-mix)+flowerScenes[layers[1][0]]*mix;
+    stage.style.setProperty('--plants',plantOpacity.toFixed(3));
     for (const poster of posters) {
       const index = layers.findIndex(([name]) => name === poster.dataset.poster);
       poster.style.zIndex = String(index + 1);
@@ -104,9 +124,8 @@ export function startGallery(stage, letter) {
       stage.classList.toggle('is-rendered', Boolean(webgl));
       lastDraw = time;
     }
-    const petals = stage.classList.contains('is-rendered') &&
-      (stage.dataset.scene === 'window' || stage.dataset.scene === 'ending');
-    if (!document.hidden && (moving || petals)) requestFrame();
+    const wind = stage.classList.contains('is-rendered') && !reducedMotion.matches;
+    if (!document.hidden && (moving || wind)) requestFrame();
   }
 
   function requestFrame() {
@@ -116,6 +135,11 @@ export function startGallery(stage, letter) {
   function scheduleLayout() {
     layoutPending = true;
     requestFrame();
+  }
+
+  function syncVisibility() {
+    stage.classList.toggle('motion-paused',document.hidden);
+    scheduleLayout();
   }
 
   function followPointer(event) {
@@ -148,7 +172,7 @@ export function startGallery(stage, letter) {
   posters.forEach(loadPoster);
   portrait.addEventListener('change', adaptOpening);
   if (!reducedMotion.matches) {
-    import('./gallery-3d.js?v=watercolor').then(({createRenderer}) => {
+    import('./gallery-3d.js?v=watercolor-breeze').then(({createRenderer}) => {
       if (!active) return;
       renderer = createRenderer(stage, posters, scheduleLayout);
       scheduleLayout();
@@ -162,7 +186,7 @@ export function startGallery(stage, letter) {
   window.addEventListener('pointermove', followPointer, {passive: true});
   document.documentElement.addEventListener('pointerleave', resetPointer);
   reducedMotion.addEventListener('change', scheduleLayout);
-  document.addEventListener('visibilitychange', scheduleLayout);
+  document.addEventListener('visibilitychange', syncVisibility);
   scheduleLayout();
 
   return () => {
@@ -175,14 +199,17 @@ export function startGallery(stage, letter) {
     portrait.removeEventListener('change', adaptOpening);
     document.documentElement.removeEventListener('pointerleave', resetPointer);
     reducedMotion.removeEventListener('change', scheduleLayout);
-    document.removeEventListener('visibilitychange', scheduleLayout);
+    document.removeEventListener('visibilitychange', syncVisibility);
     renderer?.dispose();
     stage.classList.remove('is-rendered');
+    stage.classList.remove('motion-paused');
     delete stage.dataset.scene;
     stage.style.removeProperty('--advance');
     stage.style.removeProperty('--shift-x');
     stage.style.removeProperty('--shift-y');
     stage.style.removeProperty('--text-mask');
+    stage.style.removeProperty('--plants');
+    petalLayer.replaceChildren();
     for (const image of posters) {
       image.style.removeProperty('z-index');
       image.style.removeProperty('opacity');

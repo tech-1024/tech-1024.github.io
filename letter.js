@@ -64,7 +64,7 @@ async function checkPassword() {
       document.body.classList.add('reading');
       letter.focus({preventScroll: true});
       window.scrollTo(0, 0);
-      import('./gallery.js?v=watercolor').then(({startGallery}) => {
+      import('./gallery.js?v=watercolor-breeze').then(({startGallery}) => {
         if (request === revision && !reader.hidden) stopGallery = startGallery(stage, letter);
       }).catch(() => {});
     };

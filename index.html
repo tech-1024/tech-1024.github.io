@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fff3e2">
   <title>给你的一封信</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=watercolor">
-  <script defer src="letter.js?v=watercolor"></script>
+  <link rel="stylesheet" href="style.css?v=watercolor-breeze">
+  <script defer src="letter.js?v=watercolor-breeze"></script>
 </head>
 <body>
   <main>
@@ -35,7 +35,13 @@
         <img data-poster="forest" data-src="assets/watercolor-forest.webp" data-focus="0.64" alt="">
         <img data-poster="garden" data-src="assets/watercolor-garden.webp" data-focus="0.72" alt="">
         <img data-poster="ending" data-src="assets/watercolor-ending.webp" data-focus="0.56" alt="">
-        <div class="gallery-foreground"><i></i><i></i><i></i></div>
+        <div class="gallery-foreground"></div>
+        <div class="garden-breeze">
+          <img class="breeze-grass grass-back" data-src="assets/breeze-grass.webp" alt="">
+          <img class="breeze-flower flower-back" data-src="assets/breeze-daisies.webp" alt="">
+          <img class="breeze-grass grass-front" data-src="assets/breeze-grass.webp" alt="">
+          <img class="breeze-flower flower-front" data-src="assets/breeze-daisies.webp" alt="">
+        </div>
       </div>
       <button class="reader-close" id="close">收起信件</button>
       <article class="letter-copy" id="letter" tabindex="-1" aria-labelledby="letter-title"></article>

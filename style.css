@@ -143,31 +143,86 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   background: linear-gradient(90deg, #fff6e9d6, #fff6e9ac 36%, #fff6e93b 64%, transparent 84%);
   mask-image: var(--text-mask, linear-gradient(transparent, transparent));
 }
-.gallery-foreground { position: absolute; z-index: 3; inset: 0; opacity: 0; }
-.gallery-stage[data-scene="window"]:not(.is-rendered) .gallery-foreground,
-.gallery-stage[data-scene="ending"]:not(.is-rendered) .gallery-foreground { opacity: 1; }
+.gallery-foreground {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  opacity: 1;
+}
+.gallery-stage.is-rendered .gallery-foreground { opacity: 0; }
 .gallery-foreground i {
   position: absolute;
-  top: 17%;
-  right: 19%;
-  width: .38rem;
-  height: .29rem;
+  left: var(--petal-x);
+  top: -5%;
+  width: var(--petal-size);
+  height: calc(var(--petal-size)*.7);
   opacity: 0;
-  border-radius: 65% 35% 65% 54%;
-  background: linear-gradient(135deg, #f1bea2, #9f505f);
-  animation: drift-petal 18s linear infinite paused;
+  border-radius: 70% 35% 65% 45%;
+  background: linear-gradient(135deg, #f8cfca, #d69eb5 63%, #ad7597);
+  animation: drift-petal var(--petal-duration) var(--petal-delay) linear infinite;
 }
-.gallery-stage[data-scene="window"]:not(.is-rendered) i,
-.gallery-stage[data-scene="ending"]:not(.is-rendered) i { animation-play-state: running; }
-.gallery-foreground i:nth-child(2) { right: 28%; width: .29rem; animation-delay: 5s; }
-.gallery-foreground i:nth-child(3) { right: 12%; animation-delay: 11s; }
+.gallery-foreground i:nth-child(3n) {
+  background: linear-gradient(135deg, #fff0d9, #e3b5c4 72%, #c08ca6);
+}
 @keyframes drift-petal {
-  0% { transform: translate(0, 0) rotate(10deg); opacity: 0; }
-  6% { opacity: .62; }
-  23% { transform: translate(-4vw, 19svh) rotate(-20deg) rotateY(140deg); }
-  30% { opacity: .52; }
-  43%, 100% { transform: translate(-10vw, 43svh) rotate(58deg) rotateY(310deg); opacity: 0; }
+  0% { transform: translate3d(0,0,0) rotate(12deg) rotateY(0); opacity: 0; }
+  10% { opacity: .63; }
+  35% { transform: translate3d(calc(var(--petal-drift)*.28),36svh,0) rotate(-24deg) rotateY(135deg); }
+  64% { transform: translate3d(calc(var(--petal-drift)*.63),71svh,0) rotate(19deg) rotateY(225deg); opacity: .54; }
+  100% { transform: translate3d(var(--petal-drift),112svh,0) rotate(68deg) rotateY(330deg); opacity: 0; }
 }
+.garden-breeze {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  opacity: var(--plants, .68);
+  mask-image: linear-gradient(90deg,transparent 43%,#000 82%);
+}
+.garden-breeze img {
+  position: absolute;
+  bottom: -1.2rem;
+  width: auto;
+  object-fit: contain;
+  transform-origin: 49% 100%;
+  opacity: .74;
+  animation: meadow-sway var(--sway-duration, 7s) var(--sway-delay, -2s) ease-in-out infinite;
+}
+.garden-breeze .grass-back {
+  right: -1.2rem;
+  height: clamp(10rem,27svh,20rem);
+  --sway-duration: 8.1s;
+  --sway-delay: -4s;
+  --sway-angle: -4deg;
+}
+.garden-breeze .flower-back {
+  right: 4.3vw;
+  height: clamp(8rem,23svh,16rem);
+  --sway-duration: 7.2s;
+  --sway-delay: -1.5s;
+  --sway-angle: -2.4deg;
+}
+.garden-breeze .grass-front {
+  right: 8vw;
+  height: clamp(9rem,24svh,18rem);
+  --sway-duration: 6.3s;
+  --sway-delay: -3s;
+  --sway-angle: -5deg;
+  opacity: .59;
+}
+.garden-breeze .flower-front {
+  right: -3.5vw;
+  height: clamp(11rem,31svh,23rem);
+  --sway-duration: 8.7s;
+  --sway-delay: -5.5s;
+  --sway-angle: -3.7deg;
+}
+@keyframes meadow-sway {
+  0%,100% { transform: rotate(var(--sway-angle)); }
+  38% { transform: rotate(calc(var(--sway-angle)*-.7)) skewX(.45deg); }
+  72% { transform: rotate(calc(var(--sway-angle)*.4)) skewX(-.25deg); }
+}
+.gallery-stage.motion-paused .gallery-foreground i,
+.gallery-stage.motion-paused .garden-breeze img { animation-play-state: paused; }
 .reader-close, .close-end {
   min-height: 44px;
   padding: 0;
@@ -278,6 +333,7 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   .gallery-stage > img { transform: none; }
   .frontispiece { transform: none; opacity: 1; }
   .gallery-foreground i { display: none; }
+  .garden-breeze img { animation: none; transform: none; }
   .digit-guides .filled::before { animation: none; }
 }
 @keyframes passcode-dot {
