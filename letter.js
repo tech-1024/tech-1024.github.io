@@ -91,14 +91,6 @@ async function checkPassword() {
     }
   }
 }
-function sceneBreak(name) {
-  const element = document.createElement('div');
-  element.className = 'scene-break';
-  element.dataset.scene = name;
-  element.setAttribute('aria-hidden', 'true');
-  return element;
-}
-
 function renderLetter(sections) {
   const content = document.createDocumentFragment();
   const opening = document.createElement('header');
@@ -110,22 +102,12 @@ function renderLetter(sections) {
   opening.append(title);
   content.append(opening);
 
-  let sheet;
   for (const [index, section] of sections.entries()) {
-    if ([0, 4, 8, 12, 14, 16, 18].includes(index)) {
-      sheet = document.createElement('div');
-      sheet.className = 'letter-sheet';
-      if (index === 8) content.append(sceneBreak('forest'));
-      if (index === 12) content.append(sceneBreak('garden'));
-      if (index === 18) {
-        const ending = sceneBreak('ending');
-        ending.classList.add('return-window');
-        content.append(ending);
-        sheet.classList.add('farewell');
-      }
-      if (index === 0) sheet.classList.add('opening-sheet');
-      content.append(sheet);
-    }
+    const sheet = document.createElement('div');
+    sheet.className = 'letter-sheet';
+    if (index === 0) sheet.classList.add('opening-sheet');
+    if (section.scene) sheet.dataset.scene = section.scene;
+    if (section.closing) sheet.classList.add('farewell');
     const passage = document.createElement('div');
     passage.className = 'passage';
     for (const line of section.text) {
@@ -142,6 +124,7 @@ function renderLetter(sections) {
       passage.append(paragraph);
     }
     sheet.append(passage);
+    content.append(sheet);
   }
 
   letter.replaceChildren(content);
