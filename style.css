@@ -7,10 +7,10 @@
 }
 @font-face {
   font-family: "Dusk Calligraphy";
-  src: url("assets/dusk-calligraphy.woff?v=letter-final") format("woff");
+  src: url("assets/dusk-calligraphy.woff?v=letter-emphasis") format("woff");
   font-weight: 400;
   font-display: swap;
-  unicode-range: U+3002,U+4E2D,U+4F60,U+5730,U+597D,U+6211,U+671B,U+7684,U+771F,U+773C,U+7740,U+89C1,U+9047,U+9759,U+FF0C;
+  unicode-range: U+3002,U+4E2D,U+4F60,U+559C,U+5730,U+597D,U+6211,U+671B,U+6B22,U+7684,U+771F,U+773C,U+7740,U+89C1,U+9047,U+9759,U+FF0C;
 }
 :root {
   --paper: #fff3e2;
@@ -281,6 +281,24 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   line-break: strict;
 }
 .passage p + p { margin-top: .64em; }
+.passage strong {
+  color: #704356;
+  font-weight: 600;
+}
+.passage .key-line {
+  color: #704356;
+  font-size: clamp(1.12rem, 4.75vw, 1.3rem);
+  line-height: 1.88;
+}
+.passage .confession-lead { margin-top: 1.1em; color: var(--muted-ink); }
+.passage .confession {
+  margin: .42em 0 .38em;
+  font: 400 clamp(2.6rem, 11vw, 4.2rem)/1.4 "Dusk Calligraphy", var(--serif);
+  letter-spacing: .12em;
+  color: #7b405c;
+  text-shadow: 0 1px 12px #fff5e8e6;
+}
+.passage .confession + p { margin-top: .8em; }
 .opening-sheet .passage:first-child p:first-child { font-size: clamp(1.17rem, 4.88vw, 1.33rem); color: #674256; }
 .passage .quotation {
   color: #7c4a67;
@@ -297,6 +315,11 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   font-size: clamp(1.1rem, 4.72vw, 1.38rem);
   line-height: 1.85;
   color: #624353;
+}
+.farewell .passage p.closing-note {
+  font: 400 clamp(1.65rem, 7.1vw, 2.15rem)/1.55 "Dusk Calligraphy", var(--serif);
+  letter-spacing: .08em;
+  color: #784b67;
 }
 .letter-signoff {
   display: block;

@@ -110,10 +110,23 @@ function renderLetter(sections) {
     if (section.closing) sheet.classList.add('farewell');
     const passage = document.createElement('div');
     passage.className = 'passage';
-    for (const line of section.text) {
+    for (const [lineIndex, line] of section.text.entries()) {
       const paragraph = document.createElement('p');
       paragraph.textContent = line;
       if (line.startsWith('“长安')) paragraph.className = 'quotation';
+      const formatting = section.format?.[lineIndex];
+      if (formatting?.style) paragraph.classList.add(formatting.style);
+      if (formatting?.emphasis) {
+        paragraph.replaceChildren();
+        let offset = 0;
+        for (const [start, end] of formatting.emphasis) {
+          const emphasis = document.createElement('strong');
+          emphasis.textContent = line.slice(start, end);
+          paragraph.append(line.slice(offset, start), emphasis);
+          offset = end;
+        }
+        paragraph.append(line.slice(offset));
+      }
       const finalWords = '静静地望着你。';
       if (index === sections.length - 1 && line.endsWith(finalWords)) {
         const signoff = document.createElement('span');
