@@ -144,12 +144,6 @@ function renderLetter(sections) {
     sheet.append(passage);
   }
 
-  const close = document.createElement('button');
-  close.className = 'close-end';
-  close.type = 'button';
-  close.textContent = '收起信件';
-  close.addEventListener('click', closeBook);
-  sheet.append(close);
   letter.replaceChildren(content);
 }
 
