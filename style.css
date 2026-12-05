@@ -1,16 +1,16 @@
 @font-face {
   font-family: "Letter Song";
-  src: url("assets/letter-serif.woff") format("woff");
+  src: url("assets/letter-serif.woff?v=letter-final") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Dusk Calligraphy";
-  src: url("assets/dusk-calligraphy.woff") format("woff");
+  src: url("assets/dusk-calligraphy.woff?v=letter-final") format("woff");
   font-weight: 400;
   font-display: swap;
-  unicode-range: U+3002,U+4E2D,U+4F60,U+5730,U+6211,U+671B,U+7684,U+773C,U+7740,U+9759;
+  unicode-range: U+3002,U+4E2D,U+4F60,U+5730,U+597D,U+6211,U+671B,U+7684,U+771F,U+773C,U+7740,U+89C1,U+9047,U+9759,U+FF0C;
 }
 :root {
   --paper: #fff3e2;
@@ -254,7 +254,7 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
 .frontispiece h2 {
   margin: 0;
   font-family: "Dusk Calligraphy", var(--serif);
-  font-size: clamp(2.8rem, 12vw, 6.15rem);
+  font-size: clamp(2.4rem, 10.5vw, 6.15rem);
   line-height: 1.16;
   letter-spacing: .085em;
   font-weight: 400;

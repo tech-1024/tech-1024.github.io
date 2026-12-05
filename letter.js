@@ -112,11 +112,11 @@ function renderLetter(sections) {
 
   let sheet;
   for (const [index, section] of sections.entries()) {
-    if ([0, 4, 9, 13, 15, 18].includes(index)) {
+    if ([0, 4, 8, 12, 14, 16, 18].includes(index)) {
       sheet = document.createElement('div');
       sheet.className = 'letter-sheet';
-      if (index === 9) content.append(sceneBreak('forest'));
-      if (index === 13) content.append(sceneBreak('garden'));
+      if (index === 8) content.append(sceneBreak('forest'));
+      if (index === 12) content.append(sceneBreak('garden'));
       if (index === 18) {
         const ending = sceneBreak('ending');
         ending.classList.add('return-window');
