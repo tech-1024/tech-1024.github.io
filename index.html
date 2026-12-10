@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fff3e2">
   <title>遇见你，真好</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=paper-reply">
-  <script defer src="letter.js?v=mail-reply"></script>
+  <link rel="stylesheet" href="style.css?v=reply-stationery">
+  <script defer src="letter.js?v=reply-stationery"></script>
 </head>
 <body>
   <main>
@@ -46,25 +46,28 @@
       <button class="reader-close" id="close">收起信件</button>
       <article class="letter-copy" id="letter" tabindex="-1" aria-labelledby="letter-title"></article>
       <details class="reply-note" id="reply-note">
-        <summary>回张小纸条</summary>
+        <summary><span class="reply-envelope" aria-hidden="true"></span>回张小纸条</summary>
         <form id="reply-form">
-          <label for="reply-message">想说的话，可以写在这里。一句也好。</label>
-          <textarea id="reply-message" name="message" rows="3" maxlength="2000" required></textarea>
+          <label for="reply-message">回信正文</label>
+          <textarea id="reply-message" name="message" rows="5" maxlength="2000" placeholder="想说的话，一句也好。" required></textarea>
           <div class="reply-actions">
+            <p id="reply-status" role="status" aria-atomic="true"></p>
             <button type="submit" id="reply-send">寄出</button>
           </div>
-          <p id="reply-status" role="status" aria-atomic="true"></p>
         </form>
       </details>
-      <dialog class="letter-gift" id="letter-gift" aria-labelledby="gift-title" aria-describedby="gift-note gift-instruction">
+      <dialog class="letter-gift" id="letter-gift" aria-labelledby="gift-title" aria-describedby="gift-discovery gift-instruction">
+        <div class="gift-art" aria-hidden="true"></div>
         <form method="dialog">
           <button class="gift-close" aria-label="回到信件" autofocus>×</button>
         </form>
-        <h2 id="gift-title"></h2>
-        <p class="gift-amount"><span>¥</span><span id="gift-amount"></span></p>
-        <p id="gift-note"></p>
-        <p id="gift-instruction">截图发给我，我把这份礼物发给你。</p>
-        <div class="gift-art" aria-hidden="true"></div>
+        <div class="gift-copy">
+          <span class="gift-sparkle" aria-hidden="true">✦</span>
+          <h2 id="gift-title">哇，恭喜你！</h2>
+          <p id="gift-discovery">你发现了一份隐藏礼物</p>
+          <p class="gift-amount"><span>¥</span><span id="gift-amount"></span></p>
+          <p id="gift-instruction">截图 V 我，兑换礼物！</p>
+        </div>
       </dialog>
     </section>
   </main>

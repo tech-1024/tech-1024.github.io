@@ -108,9 +108,7 @@ function addGiftTrigger(paragraph, gift) {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.append(...paragraph.childNodes);
   trigger.addEventListener('click', () => {
-    byId('gift-title').textContent = gift.title;
     byId('gift-amount').textContent = gift.amount;
-    byId('gift-note').textContent = gift.note;
     giftDialog.showModal();
   });
   paragraph.append(trigger);
@@ -169,6 +167,9 @@ function renderLetter(sections) {
   letter.replaceChildren(content);
 }
 
+replyNote.addEventListener('toggle', () => {
+  if (replyNote.open) replyNote.scrollIntoView({block: 'nearest'});
+});
 replyMessage.addEventListener('input', () => {
   replyStatus.textContent = '';
 });

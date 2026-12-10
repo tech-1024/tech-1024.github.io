@@ -344,111 +344,175 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   overflow-wrap: inherit;
 }
 .letter-gift {
+  --gift-paper: #fff5e6;
+  --gift-wine: #743d52;
   position: fixed;
   width: min(calc(100% - 1.75rem), 25rem);
   max-height: calc(100% - 1.75rem);
   margin: auto;
-  padding: 2.6rem 0 0;
+  padding: 0;
   border: 1px solid #d5a8b7;
   border-radius: .85rem;
   color: var(--ink);
-  background: #fff6e8;
+  background: var(--gift-paper);
   text-align: center;
   box-shadow: 0 .8rem 2.5rem #422d394d;
 }
 .letter-gift::backdrop { background: #39253695; }
+.gift-art {
+  height: clamp(5.6rem, 22svh, 8.5rem);
+  background: linear-gradient(0deg, var(--gift-paper), transparent 65%),
+    url("assets/watercolor-ending.webp") 56% 40% / cover no-repeat;
+}
+.gift-copy { position: relative; margin-top: -1.6rem; padding: 0 .75rem 1.65rem; }
+.gift-sparkle { color: #9e5c72; font-size: 1.3rem; }
 .letter-gift h2 {
-  margin: 0 2.65rem;
-  font-size: 1.12rem;
+  margin: .2rem 0 .3rem;
+  color: var(--gift-wine);
+  font-size: clamp(1.4rem, 6vw, 1.8rem);
   font-weight: 400;
-  letter-spacing: .07em;
+  letter-spacing: .08em;
 }
 .gift-close {
   position: absolute;
   top: .35rem;
   right: .35rem;
+  z-index: 1;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: #fff5e6e6;
   color: var(--muted-ink);
   font: 1.5rem/1 Georgia, serif;
 }
+.gift-close:focus-visible { outline-offset: 1px; }
+#gift-discovery { margin: 0; font-size: 1.03rem; line-height: 1.55; letter-spacing: .06em; }
 .letter-gift .gift-amount {
-  margin: .24rem .8rem .55rem;
-  color: #79465f;
-  font: 400 clamp(3.55rem, 15vw, 5.15rem)/1.08 Georgia, serif;
-  letter-spacing: -.055em;
+  margin: .28rem 0 .6rem;
+  color: var(--gift-wine);
+  font: 400 clamp(3.8rem, 17vw, 5.45rem)/1.03 Georgia, serif;
+  letter-spacing: -.065em;
 }
 .gift-amount span:first-child {
   font-size: .47em;
   margin-inline-end: .17em;
   letter-spacing: 0;
 }
-#gift-note, #gift-instruction {
-  max-width: 27ch;
-  margin: 0 auto;
-  padding: 0 .8rem;
-  font-size: .98rem;
-  line-height: 1.65;
+#gift-instruction {
+  display: inline-block;
+  margin: 0;
+  padding: .55rem 1rem 0;
+  border-top: 1px solid #d3a3a9;
+  color: var(--gift-wine);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.45;
   text-wrap: balance;
 }
-#gift-instruction { margin-top: .75rem; color: var(--muted-ink); }
-.gift-art {
-  height: clamp(3.5rem, 21svh, 7.5rem);
-  margin-top: .45rem;
-  background: linear-gradient(#fff6e8, transparent 55%),
-    url("assets/watercolor-ending.webp") 55% 66% / cover no-repeat;
-}
 .reply-note {
-  width: min(calc(100% - 2 * var(--gutter)), 27rem);
+  width: min(calc(100% - 2 * clamp(1rem, 5vw, 2rem)), 32rem);
   margin-inline: auto;
   padding-bottom: max(2.75rem, env(safe-area-inset-bottom));
 }
 .reply-note summary {
+  display: flex;
+  align-items: center;
+  gap: .58rem;
   width: fit-content;
   min-height: 44px;
   margin-inline: auto;
-  padding: .65rem .9rem;
-  border-radius: .36rem;
+  padding: .58rem .92rem;
+  border: 1px solid #d7aab2;
+  border-radius: .46rem;
   color: var(--muted-ink);
   background: #fff6e8ef;
   cursor: pointer;
 }
+.reply-note summary::-webkit-details-marker { display: none; }
+.reply-envelope {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  flex: none;
+  width: 1.28rem;
+  height: .94rem;
+  overflow: hidden;
+  border: 1px solid #95677c;
+  border-radius: .16rem;
+}
+.reply-envelope::before {
+  content: "";
+  position: absolute;
+  top: -.43rem;
+  width: .8rem;
+  height: .8rem;
+  border: 1px solid #95677c;
+  border-radius: .08rem;
+  rotate: 45deg;
+}
 #reply-form {
-  margin-top: .7rem;
-  padding: 1rem;
+  position: relative;
+  margin-top: .72rem;
+  padding: clamp(.8rem, 4vw, 1.25rem);
   border: 1px solid #e0c0c4;
   border-radius: .55rem;
   color: var(--ink);
   background: #fff7e9;
+  box-shadow: 0 .35rem 1.25rem #53364919;
 }
-#reply-form label { display: block; margin-bottom: .6rem; line-height: 1.6; }
+#reply-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 #reply-message {
   display: block;
   width: 100%;
-  padding: .6rem .65rem;
-  resize: vertical;
-  border: 1px solid #b5889c;
-  border-radius: .3rem;
+  min-height: 9.5rem;
+  max-height: 19rem;
+  padding: .72rem .82rem;
+  field-sizing: content;
+  resize: none;
+  border: 1px solid #d8b4ba;
+  border-radius: .38rem;
   color: var(--ink);
-  background: #fffaf0;
-  font-size: 1rem;
-  line-height: 1.6;
+  background: #fffdf6;
+  font-size: 1.06rem;
+  line-height: 1.75;
 }
-.reply-actions { display: flex; justify-content: flex-end; margin-top: .75rem; }
-.reply-actions button {
+#reply-message::placeholder { color: #78556a; opacity: 1; }
+#reply-message:focus {
+  border-color: #8e5a73;
+  outline: 1px solid #8e5a73;
+  outline-offset: 0;
+}
+@supports not (field-sizing: content) {
+  #reply-message { resize: vertical; }
+}
+.reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  margin-top: .72rem;
+}
+#reply-send {
   min-height: 44px;
-  padding: .35rem .75rem;
-  border: 1px solid #a7758c;
-  border-radius: .3rem;
-  background: transparent;
+  min-width: 5.1rem;
+  padding: .42rem 1rem;
+  border: 1px solid #744259;
+  border-radius: .36rem;
+  color: #fff6e8;
+  background: #744259;
 }
-#reply-send { color: #fff6e8; background: #744259; border-color: #744259; }
-.reply-actions button:disabled { opacity: .65; cursor: default; }
-#reply-status { margin: .65rem 0 0; color: var(--muted-ink); font-size: .91rem; line-height: 1.55; }
-#reply-status:empty { margin: 0; }
+#reply-send:disabled { opacity: .65; cursor: default; }
+#reply-status { flex: 1 1 9rem; margin: 0; color: var(--muted-ink); font-size: .91rem; line-height: 1.55; }
+#reply-status:empty { position: absolute; }
 @media (prefers-reduced-motion: no-preference) {
   .letter-gift[open] { animation: gift-unfold 260ms ease-out both; }
   @keyframes gift-unfold {
