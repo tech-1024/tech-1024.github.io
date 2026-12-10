@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the letter reply HTTPS certificate twice a day
+
+[Timer]
+OnCalendar=*-*-* 04,16:17:00
+RandomizedDelaySec=30min
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

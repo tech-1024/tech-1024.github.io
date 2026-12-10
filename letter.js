@@ -18,6 +18,7 @@ let revision = 0;
 let checking = false;
 let sendingReply = false;
 let replyEndpoint = '';
+let replyRequestToken = '';
 let stopGallery = () => {};
 const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
 function report(text) {
@@ -65,6 +66,7 @@ async function checkPassword() {
     report('');
     renderLetter(sections);
     replyEndpoint = sections[0].replyEndpoint ?? '';
+    replyRequestToken = sections[0].replyRequestToken ?? '';
     const firstScene = stage.querySelector('[data-poster="window"]');
     firstScene.src = matchMedia('(max-aspect-ratio: 4/5)').matches ? firstScene.dataset.mobile : firstScene.dataset.src;
     const showLetter = () => {
@@ -194,11 +196,13 @@ replyForm.addEventListener('submit', async event => {
   const reading = revision;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
+  const headers = {Accept: 'application/json', 'Content-Type': 'application/json'};
+  if (replyRequestToken) headers.Authorization = `Bearer ${replyRequestToken}`;
   try {
     const response = await fetch(replyEndpoint, {
       method: 'POST',
       signal: controller.signal,
-      headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
+      headers,
       body: JSON.stringify({message, _subject: '遇见你，真好 · 一张回信'})
     });
     const {success} = await response.json();
@@ -228,6 +232,7 @@ function closeBook() {
   if (giftDialog.open) giftDialog.close();
   replyNote.open = false;
   replyEndpoint = '';
+  replyRequestToken = '';
   replyForm.reset();
   replyStatus.textContent = '';
   reader.hidden = true;

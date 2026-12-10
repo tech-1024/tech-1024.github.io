@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew the letter reply HTTPS certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=/opt/letter-reply/certbot-cli
+ExecStart=/opt/letter-reply/certbot-cli/bin/certbot renew --quiet --config-dir /etc/letter-reply/acme-live --work-dir /var/lib/letter-reply-acme --logs-dir /var/log/letter-reply-acme --deploy-hook "systemctl try-restart letter-reply.service"

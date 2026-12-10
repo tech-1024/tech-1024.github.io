@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Run this command with sudo." >&2
+  exit 1
+fi
+
+umask 077
+token_file=$(mktemp /etc/letter-reply/.smtp-token.XXXXXX)
+trap 'rm -f "$token_file"' EXIT HUP INT TERM
+systemd-ask-password "请输入 QQ 邮箱的 SMTP 授权码：" > "$token_file"
+grep -q '[^[:space:]]' "$token_file" || exit 1
+mv "$token_file" /etc/letter-reply/smtp-token
+systemctl restart letter-reply.service
