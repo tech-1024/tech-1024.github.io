@@ -1,5 +1,5 @@
 const byId = id => document.getElementById(id);
-const form = document.querySelector('form');
+const form = document.querySelector('#welcome form');
 const input = byId('passcode');
 const welcome = byId('welcome');
 const reader = byId('reader');
@@ -8,8 +8,16 @@ const stage = reader.querySelector('.gallery-stage');
 const message = byId('message');
 const digitGuides = document.querySelectorAll('.digit-guides i');
 const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+const giftDialog = byId('letter-gift');
+const replyNote = byId('reply-note');
+const replyForm = byId('reply-form');
+const replyMessage = byId('reply-message');
+const replyQuick = byId('reply-quick');
+const replySend = byId('reply-send');
+const replyStatus = byId('reply-status');
 let revision = 0;
 let checking = false;
+let sendingReply = false;
 let stopGallery = () => {};
 const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
 function report(text) {
@@ -91,6 +99,22 @@ async function checkPassword() {
     }
   }
 }
+
+function addGiftTrigger(paragraph, gift) {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'gift-trigger';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.append(...paragraph.childNodes);
+  trigger.addEventListener('click', () => {
+    byId('gift-title').textContent = gift.title;
+    byId('gift-amount').textContent = gift.amount;
+    byId('gift-note').textContent = gift.note;
+    giftDialog.showModal();
+  });
+  paragraph.append(trigger);
+}
+
 function renderLetter(sections) {
   const content = document.createDocumentFragment();
   const opening = document.createElement('header');
@@ -134,6 +158,7 @@ function renderLetter(sections) {
         signoff.textContent = finalWords;
         paragraph.replaceChildren(line.slice(0, -finalWords.length), signoff);
       }
+      if (formatting?.gift) addGiftTrigger(paragraph, formatting.gift);
       passage.append(paragraph);
     }
     sheet.append(passage);
@@ -143,12 +168,65 @@ function renderLetter(sections) {
   letter.replaceChildren(content);
 }
 
+replyQuick.addEventListener('click', () => {
+  if (replyMessage.value.trim()) return;
+  replyMessage.value = replyQuick.textContent.trim();
+  replyStatus.textContent = '';
+});
+replyMessage.addEventListener('input', () => {
+  replyStatus.textContent = '';
+});
+replyForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sendingReply) return;
+
+  const message = replyMessage.value.trim();
+  const endpoint = replyForm.dataset.endpoint.trim();
+  if (!message) {
+    replyStatus.textContent = '先写一句话，再寄出吧。';
+    return;
+  }
+  if (!endpoint) {
+    replyStatus.textContent = '收件邮箱还未接通，纸条暂时寄不出去。';
+    return;
+  }
+
+  sendingReply = true;
+  replyMessage.readOnly = true;
+  replyQuick.disabled = true;
+  replySend.disabled = true;
+  replyStatus.textContent = '正在寄出…';
+  const reading = revision;
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({message})
+    });
+    if (!response.ok) throw Error('reply submission');
+    replyForm.reset();
+    replyStatus.textContent = '纸条寄出啦。';
+  } catch {
+    replyStatus.textContent = '纸条没能寄出，再试一次吧。';
+  } finally {
+    if (reading !== revision) replyStatus.textContent = '';
+    sendingReply = false;
+    replyMessage.readOnly = false;
+    replyQuick.disabled = false;
+    replySend.disabled = false;
+  }
+});
+
 function closeBook() {
   stopGallery();
   stopGallery = () => {};
   revision++;
   checking = false;
   input.readOnly = false;
+  if (giftDialog.open) giftDialog.close();
+  replyNote.open = false;
+  replyForm.reset();
+  replyStatus.textContent = '';
   reader.hidden = true;
   document.body.classList.remove('reading');
   letter.replaceChildren();
@@ -162,5 +240,5 @@ function closeBook() {
 }
 byId('close').onclick = closeBook;
 document.addEventListener('keydown', event => {
-  if (!reader.hidden && event.key === 'Escape') closeBook();
+  if (!reader.hidden && !giftDialog.open && event.key === 'Escape') closeBook();
 });

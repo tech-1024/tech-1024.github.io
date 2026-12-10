@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fff3e2">
   <title>遇见你，真好</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=quotation-size">
-  <script defer src="letter.js?v=letter-emphasis"></script>
+  <link rel="stylesheet" href="style.css?v=letters-and-gifts">
+  <script defer src="letter.js?v=letters-and-gifts"></script>
 </head>
 <body>
   <main>
@@ -45,6 +45,29 @@
       </div>
       <button class="reader-close" id="close">收起信件</button>
       <article class="letter-copy" id="letter" tabindex="-1" aria-labelledby="letter-title"></article>
+      <details class="reply-note" id="reply-note">
+        <summary>回张小纸条</summary>
+        <!-- Set data-endpoint to the Formspree form's submission URL. -->
+        <form id="reply-form" data-endpoint="">
+          <label for="reply-message">想说的话，可以写在这里。一句也好。</label>
+          <textarea id="reply-message" name="message" rows="3" maxlength="2000" required></textarea>
+          <div class="reply-actions">
+            <button type="button" id="reply-quick">我看完了</button>
+            <button type="submit" id="reply-send">寄出</button>
+          </div>
+          <p id="reply-status" role="status" aria-atomic="true"></p>
+        </form>
+      </details>
+      <dialog class="letter-gift" id="letter-gift" aria-labelledby="gift-title" aria-describedby="gift-note gift-instruction">
+        <form method="dialog">
+          <button class="gift-close" aria-label="回到信件" autofocus>×</button>
+        </form>
+        <h2 id="gift-title"></h2>
+        <p class="gift-amount"><span>¥</span><span id="gift-amount"></span></p>
+        <p id="gift-note"></p>
+        <p id="gift-instruction">截图发给我，我把这份礼物发给你。</p>
+        <div class="gift-art" aria-hidden="true"></div>
+      </dialog>
     </section>
   </main>
 </body>

@@ -28,9 +28,12 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-height: 100svh; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 button { cursor: pointer; color: inherit; touch-action: manipulation; }
-button:focus-visible, input:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 5px;
+}
 
 .welcome {
   position: relative;
@@ -327,6 +330,131 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   color: #784b67;
   letter-spacing: .08em;
   text-shadow: 0 1px 12px #fff5e8ed;
+}
+.gift-trigger {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-shadow: inherit;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+.letter-gift {
+  position: fixed;
+  width: min(calc(100% - 1.75rem), 25rem);
+  max-height: calc(100% - 1.75rem);
+  margin: auto;
+  padding: 2.6rem 0 0;
+  border: 1px solid #d5a8b7;
+  border-radius: .85rem;
+  color: var(--ink);
+  background: #fff6e8;
+  text-align: center;
+  box-shadow: 0 .8rem 2.5rem #422d394d;
+}
+.letter-gift::backdrop { background: #39253695; }
+.letter-gift h2 {
+  margin: 0 2.65rem;
+  font-size: 1.12rem;
+  font-weight: 400;
+  letter-spacing: .07em;
+}
+.gift-close {
+  position: absolute;
+  top: .35rem;
+  right: .35rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted-ink);
+  font: 1.5rem/1 Georgia, serif;
+}
+.letter-gift .gift-amount {
+  margin: .24rem .8rem .55rem;
+  color: #79465f;
+  font: 400 clamp(3.55rem, 15vw, 5.15rem)/1.08 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.gift-amount span:first-child {
+  font-size: .47em;
+  margin-inline-end: .17em;
+  letter-spacing: 0;
+}
+#gift-note, #gift-instruction {
+  max-width: 27ch;
+  margin: 0 auto;
+  padding: 0 .8rem;
+  font-size: .98rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+#gift-instruction { margin-top: .75rem; color: var(--muted-ink); }
+.gift-art {
+  height: clamp(3.5rem, 21svh, 7.5rem);
+  margin-top: .45rem;
+  background: linear-gradient(#fff6e8, transparent 55%),
+    url("assets/watercolor-ending.webp") 55% 66% / cover no-repeat;
+}
+.reply-note {
+  width: min(calc(100% - 2 * var(--gutter)), 27rem);
+  margin-inline: auto;
+  padding-bottom: max(2.75rem, env(safe-area-inset-bottom));
+}
+.reply-note summary {
+  width: fit-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding: .65rem .9rem;
+  border-radius: .36rem;
+  color: var(--muted-ink);
+  background: #fff6e8ef;
+  cursor: pointer;
+}
+#reply-form {
+  margin-top: .7rem;
+  padding: 1rem;
+  border: 1px solid #e0c0c4;
+  border-radius: .55rem;
+  color: var(--ink);
+  background: #fff7e9;
+}
+#reply-form label { display: block; margin-bottom: .6rem; line-height: 1.6; }
+#reply-message {
+  display: block;
+  width: 100%;
+  padding: .6rem .65rem;
+  resize: vertical;
+  border: 1px solid #b5889c;
+  border-radius: .3rem;
+  color: var(--ink);
+  background: #fffaf0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.reply-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; margin-top: .75rem; }
+.reply-actions button {
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #a7758c;
+  border-radius: .3rem;
+  background: transparent;
+}
+#reply-send { color: #fff6e8; background: #744259; border-color: #744259; }
+.reply-actions button:disabled { opacity: .65; cursor: default; }
+#reply-status { margin: .65rem 0 0; color: var(--muted-ink); font-size: .91rem; line-height: 1.55; }
+#reply-status:empty { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .letter-gift[open] { animation: gift-unfold 260ms ease-out both; }
+  @keyframes gift-unfold {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
 }
 @media (min-width: 52rem) {
   .frontispiece { min-height: 79svh; padding-inline: var(--desktop-gutter); }
