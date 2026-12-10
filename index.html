@@ -7,7 +7,7 @@
   <title>遇见你，真好</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=paper-reply">
-  <script defer src="letter.js?v=paper-reply"></script>
+  <script defer src="letter.js?v=mail-reply"></script>
 </head>
 <body>
   <main>
@@ -47,8 +47,7 @@
       <article class="letter-copy" id="letter" tabindex="-1" aria-labelledby="letter-title"></article>
       <details class="reply-note" id="reply-note">
         <summary>回张小纸条</summary>
-        <!-- Set data-endpoint to the Formspree form's submission URL. -->
-        <form id="reply-form" data-endpoint="">
+        <form id="reply-form">
           <label for="reply-message">想说的话，可以写在这里。一句也好。</label>
           <textarea id="reply-message" name="message" rows="3" maxlength="2000" required></textarea>
           <div class="reply-actions">

@@ -17,6 +17,7 @@ const replyStatus = byId('reply-status');
 let revision = 0;
 let checking = false;
 let sendingReply = false;
+let replyEndpoint = '';
 let stopGallery = () => {};
 const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
 function report(text) {
@@ -63,6 +64,7 @@ async function checkPassword() {
     input.blur();
     report('');
     renderLetter(sections);
+    replyEndpoint = sections[0].replyEndpoint ?? '';
     const firstScene = stage.querySelector('[data-poster="window"]');
     firstScene.src = matchMedia('(max-aspect-ratio: 4/5)').matches ? firstScene.dataset.mobile : firstScene.dataset.src;
     const showLetter = () => {
@@ -175,12 +177,11 @@ replyForm.addEventListener('submit', async event => {
   if (sendingReply) return;
 
   const message = replyMessage.value.trim();
-  const endpoint = replyForm.dataset.endpoint.trim();
   if (!message) {
     replyStatus.textContent = '先写一句话，再寄出吧。';
     return;
   }
-  if (!endpoint) {
+  if (!replyEndpoint) {
     replyStatus.textContent = '收件邮箱还未接通，纸条暂时寄不出去。';
     return;
   }
@@ -191,12 +192,13 @@ replyForm.addEventListener('submit', async event => {
   replyStatus.textContent = '正在寄出…';
   const reading = revision;
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(replyEndpoint, {
       method: 'POST',
       headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
-      body: JSON.stringify({message})
+      body: JSON.stringify({message, _subject: '遇见你，真好 · 一张回信'})
     });
-    if (!response.ok) throw Error('reply submission');
+    const {success} = await response.json();
+    if (!response.ok || (success !== true && success !== 'true')) throw Error('reply submission');
     replyForm.reset();
     replyStatus.textContent = '纸条寄出啦。';
   } catch {
@@ -217,6 +219,7 @@ function closeBook() {
   input.readOnly = false;
   if (giftDialog.open) giftDialog.close();
   replyNote.open = false;
+  replyEndpoint = '';
   replyForm.reset();
   replyStatus.textContent = '';
   reader.hidden = true;
