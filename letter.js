@@ -12,7 +12,6 @@ const giftDialog = byId('letter-gift');
 const replyNote = byId('reply-note');
 const replyForm = byId('reply-form');
 const replyMessage = byId('reply-message');
-const replyQuick = byId('reply-quick');
 const replySend = byId('reply-send');
 const replyStatus = byId('reply-status');
 let revision = 0;
@@ -168,11 +167,6 @@ function renderLetter(sections) {
   letter.replaceChildren(content);
 }
 
-replyQuick.addEventListener('click', () => {
-  if (replyMessage.value.trim()) return;
-  replyMessage.value = replyQuick.textContent.trim();
-  replyStatus.textContent = '';
-});
 replyMessage.addEventListener('input', () => {
   replyStatus.textContent = '';
 });
@@ -193,7 +187,6 @@ replyForm.addEventListener('submit', async event => {
 
   sendingReply = true;
   replyMessage.readOnly = true;
-  replyQuick.disabled = true;
   replySend.disabled = true;
   replyStatus.textContent = '正在寄出…';
   const reading = revision;
@@ -212,7 +205,6 @@ replyForm.addEventListener('submit', async event => {
     if (reading !== revision) replyStatus.textContent = '';
     sendingReply = false;
     replyMessage.readOnly = false;
-    replyQuick.disabled = false;
     replySend.disabled = false;
   }
 });

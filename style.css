@@ -437,7 +437,7 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   font-size: 1rem;
   line-height: 1.6;
 }
-.reply-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; margin-top: .75rem; }
+.reply-actions { display: flex; justify-content: flex-end; margin-top: .75rem; }
 .reply-actions button {
   min-height: 44px;
   padding: .35rem .75rem;
