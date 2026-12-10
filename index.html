@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fff3e2">
   <title>遇见你，真好</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=reply-stationery">
-  <script defer src="letter.js?v=reply-stationery"></script>
+  <link rel="stylesheet" href="style.css?v=reply-copy">
+  <script defer src="letter.js?v=reply-copy"></script>
 </head>
 <body>
   <main>
@@ -49,9 +49,10 @@
         <summary><span class="reply-envelope" aria-hidden="true"></span>回张小纸条</summary>
         <form id="reply-form">
           <label for="reply-message">回信正文</label>
-          <textarea id="reply-message" name="message" rows="5" maxlength="2000" placeholder="想说的话，一句也好。" required></textarea>
+          <textarea id="reply-message" name="message" rows="5" maxlength="2000" placeholder="有什么想对我说的嘛" required></textarea>
           <div class="reply-actions">
             <p id="reply-status" role="status" aria-atomic="true"></p>
+            <button type="button" id="reply-copy" hidden>复制纸条</button>
             <button type="submit" id="reply-send">寄出</button>
           </div>
         </form>

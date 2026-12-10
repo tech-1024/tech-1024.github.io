@@ -12,6 +12,7 @@ const giftDialog = byId('letter-gift');
 const replyNote = byId('reply-note');
 const replyForm = byId('reply-form');
 const replyMessage = byId('reply-message');
+const replyCopy = byId('reply-copy');
 const replySend = byId('reply-send');
 const replyStatus = byId('reply-status');
 let revision = 0;
@@ -172,6 +173,19 @@ replyNote.addEventListener('toggle', () => {
 });
 replyMessage.addEventListener('input', () => {
   replyStatus.textContent = '';
+  if (!replyMessage.value.trim()) replyCopy.hidden = true;
+});
+replyCopy.addEventListener('click', async () => {
+  const reading = revision;
+  try {
+    await navigator.clipboard.writeText(replyMessage.value);
+    if (reading === revision) replyStatus.textContent = '纸条已复制，发我微信就好。';
+  } catch {
+    if (reading !== revision) return;
+    replyMessage.focus();
+    replyMessage.select();
+    replyStatus.textContent = '请复制选中的文字，再发我微信。';
+  }
 });
 replyForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -183,29 +197,39 @@ replyForm.addEventListener('submit', async event => {
     return;
   }
   if (!replyEndpoint) {
-    replyStatus.textContent = '收件邮箱还未接通，纸条暂时寄不出去。';
+    replyStatus.textContent = '暂时寄不出去。可以复制纸条发我微信。';
+    replyCopy.hidden = false;
     return;
   }
 
   sendingReply = true;
   replyMessage.readOnly = true;
+  replyCopy.hidden = true;
   replySend.disabled = true;
   replyStatus.textContent = '正在寄出…';
   const reading = revision;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(replyEndpoint, {
       method: 'POST',
+      signal: controller.signal,
       headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
       body: JSON.stringify({message, _subject: '遇见你，真好 · 一张回信'})
     });
     const {success} = await response.json();
     if (!response.ok || (success !== true && success !== 'true')) throw Error('reply submission');
-    replyForm.reset();
-    replyStatus.textContent = '纸条寄出啦。';
+    if (reading === revision) {
+      replyForm.reset();
+      replyStatus.textContent = '纸条寄出啦。';
+    }
   } catch {
-    replyStatus.textContent = '纸条没能寄出，再试一次吧。';
+    if (reading === revision) {
+      replyStatus.textContent = '暂时没收到寄出确认。可以复制纸条发我微信。';
+      replyCopy.hidden = false;
+    }
   } finally {
-    if (reading !== revision) replyStatus.textContent = '';
+    clearTimeout(timeout);
     sendingReply = false;
     replyMessage.readOnly = false;
     replySend.disabled = false;
@@ -222,6 +246,7 @@ function closeBook() {
   replyNote.open = false;
   replyEndpoint = '';
   replyForm.reset();
+  replyCopy.hidden = true;
   replyStatus.textContent = '';
   reader.hidden = true;
   document.body.classList.remove('reading');

@@ -501,15 +501,18 @@ input[aria-invalid="true"] + .digit-guides i { border-color: #a44859; }
   gap: .4rem .75rem;
   margin-top: .72rem;
 }
-#reply-send {
+#reply-send, #reply-copy {
   min-height: 44px;
   min-width: 5.1rem;
   padding: .42rem 1rem;
   border: 1px solid #744259;
   border-radius: .36rem;
+}
+#reply-send {
   color: #fff6e8;
   background: #744259;
 }
+#reply-copy { color: var(--muted-ink); background: transparent; }
 #reply-send:disabled { opacity: .65; cursor: default; }
 #reply-status { flex: 1 1 9rem; margin: 0; color: var(--muted-ink); font-size: .91rem; line-height: 1.55; }
 #reply-status:empty { position: absolute; }
